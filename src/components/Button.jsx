@@ -1,0 +1,45 @@
+import React from 'react';
+
+function Button({ 
+  variant = 'primary', 
+  text, 
+  width = 'w-auto', 
+  icon, 
+  href, 
+  onClick, 
+  type = 'button',
+  disabled = false,
+  className = ''
+}) {
+  const buttonClasses = `
+    ${
+      variant === "primary"
+        ? "bg-secondary2 font-normal text-white h-fit py-3 px-4 flex flex-row justify-center items-center gap-1 rounded-lg hover:bg-black hover:text-secondary2 disabled:opacity-50 disabled:cursor-not-allowed"
+        : "bg-none font-normal h-fit py-3 text-black border border-black py-2 px-4 flex flex-row justify-center items-center gap-4 rounded-lg hover:bg-secondary2 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+    }
+    ${width} ${className}
+  `;
+
+  if (href) {
+    return (
+      <a href={href} className={buttonClasses}>
+        {icon}
+        <p>{text}</p>
+      </a>
+    );
+  }
+
+  return (
+    <button 
+      type={type} 
+      className={buttonClasses} 
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {icon}
+      <p>{text}</p>
+    </button>
+  );
+}
+
+export default Button;
